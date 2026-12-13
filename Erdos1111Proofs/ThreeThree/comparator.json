@@ -1,0 +1,13 @@
+{
+  "challenge_module": "Erdos1111Proofs.ThreeThree.Challenge",
+  "solution_module": "Erdos1111Proofs.ThreeThree.Solution",
+  "theorem_names": [
+    "Erdos1111.erdos_1111.variants.three_three"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": true
+}

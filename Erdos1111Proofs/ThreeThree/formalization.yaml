@@ -1,0 +1,116 @@
+version: "v0.4"
+
+project:
+  name: "Erdős Problem 1111: El-Zahar–Erdős bound d(3, 3) ≤ 8"
+  description: >-
+    Proves the El-Zahar–Erdős (1985) bound d(3, 3) ≤ 8: every finite triangle-free graph G with
+    chromatic number at least 8 contains two disjoint anticomplete vertex subsets A and B (with no
+    edges between A and B) whose induced subgraphs G[A] and G[B] each have chromatic number at
+    least 3. The proof picks a shortest odd closed walk w of length m ≥ 5, shows its vertex set S
+    has chromatic number at least 3 and is anticomplete to the complement of its neighborhood N(S),
+    and exhibits an explicit 5-coloring (for m = 5) or 4-coloring (for odd m ≥ 7) of G[N(S)].
+  authors:
+    - "Inaccessible-Aleph"
+  responsible_maintainers:
+    - "Inaccessible-Aleph"
+  license: "Apache-2.0"
+
+sources:
+  - title: "Erdős Problem 1111"
+    authors:
+      - "Thomas Bloom"
+    id: "https://www.erdosproblems.com/1111"
+    type: "web discussion"
+    location: "Problem 1111"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Catalogs Erdős Problem 1111 and records the El-Zahar–Erdős bound d(3, 3) ≤ 8.
+  - title: "On the existence of two non-neighboring subgraphs in a graph"
+    authors:
+      - "Mohamed El-Zahar"
+      - "Paul Erdős"
+    id: "https://doi.org/10.1007/BF02579244"
+    type: "paper"
+    location: "Combinatorica 5 (1985), 295–300"
+    relationship: "formalizes"
+    author_endorsement: "not-contacted"
+    note: >-
+      Proves that every triangle-free graph with chromatic number at least 8 contains two
+      non-neighboring (anticomplete) subgraphs of chromatic number at least 3.
+
+related_formalizations:
+  - title: "Formal Conjectures: FormalConjectures/ErdosProblems/1111.lean"
+    authors:
+      - "The Formal Conjectures Authors"
+    id: "https://github.com/google-deepmind/formal-conjectures/blob/e1528c85e79cbeb98f16943eeef9079c068c79e7/FormalConjectures/ErdosProblems/1111.lean"
+    relationship: "builds-on"
+    note: >-
+      Copies `Erdos1111.Anticomplete` and `Erdos1111.erdos_1111.variants.three_three` verbatim
+      from this file at commit e1528c85.
+
+classification:
+  arxiv:
+    - "math.CO"
+  msc2020:
+    - "05C15"
+    - "05C69"
+
+status:
+  scope: >-
+    Proves `Erdos1111.erdos_1111.variants.three_three` in full universe generality (`V : Type*`)
+    using a self-contained shortest odd closed walk argument and an explicit 4-coloring of the
+    circulant attachment graph for odd walk length m ≥ 7 (and 5-coloring for m = 5).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+  main_results:
+    - declaration: "Erdos1111.erdos_1111.variants.three_three"
+      file: "Erdos1111Proofs/ThreeThree/Solution.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Classical.choice"
+        - "Quot.sound"
+      comparator_config: "Erdos1111Proofs/ThreeThree/comparator.json"
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "Gemini 4"
+      framework: "Antigravity"
+      tool_setup: >-
+        Architecture, shortest-odd-walk proof design, dependency decomposition, Lean 4 proof
+        implementation, Mathlib API verification, and red-team audit conducted with Antigravity,
+        directed and reviewed by Inaccessible-Aleph.
+  spend_usd: "not available"
+  notes: >-
+    AI assistance was material. The theorem is credited to El-Zahar and Erdős (1985).
+
+fidelity:
+  divergences: >-
+    Exact verbatim match with `Erdos1111.Anticomplete` and `Erdos1111.erdos_1111.variants.three_three`
+    from `FormalConjectures/ErdosProblems/1111.lean` (commit e1528c85). The proof argument operates
+    on a shortest odd closed walk rather than extracting an induced odd cycle, and does not rely on
+    the `[Finite V]` hypothesis (which is retained verbatim in the theorem statement).
+
+review:
+  status: "self-assessed"
+  reviewers: []
+  notes: >-
+    Verified with Lean v4.36.0 (`-Dwarn.sorry=true -DwarningAsError=true`) and `#print axioms`.
+    No independent human peer review is claimed.
+
+alignment:
+  namespace: "Erdos1111"
+  statements:
+    - source: >-
+        El-Zahar and Erdős (1985): d(3, 3) ≤ 8 (every finite triangle-free graph with χ(G) ≥ 8
+        contains two anticomplete subsets A, B with χ(G[A]) ≥ 3 and χ(G[B]) ≥ 3).
+      lean: "Erdos1111.erdos_1111.variants.three_three"
+      module: "Erdos1111Proofs.ThreeThree.Solution"
+      status: "proved"
